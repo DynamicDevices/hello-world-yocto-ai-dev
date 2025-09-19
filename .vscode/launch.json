@@ -1,0 +1,111 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug Native App",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/hello_world_app",
+            "args": ["--demo"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "Build Native",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "logging": {
+                "engineLogging": false,
+                "programOutput": true
+            }
+        },
+        {
+            "name": "Debug Native Tests",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/hello_world_test",
+            "args": ["--all", "--verbose"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}/build",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "Build Native",
+            "miDebuggerPath": "/usr/bin/gdb"
+        },
+        {
+            "name": "Debug on Target Board",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build_debug_target/hello_world_app",
+            "args": ["--demo"],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb-multiarch",
+            "miDebuggerServerAddress": "62.3.79.162:2345",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set architecture",
+                    "text": "set architecture aarch64",
+                    "ignoreFailures": false
+                },
+                {
+                    "description": "Set sysroot for cross-debugging",
+                    "text": "set sysroot /usr/aarch64-linux-gnu",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "Deploy Debug and Start GDBServer",
+            "postDebugTask": "Stop GDBServer",
+            "logging": {
+                "engineLogging": true,
+                "programOutput": true,
+                "trace": false
+            }
+        },
+        {
+            "name": "Attach to Target Process",
+            "type": "cppdbg",
+            "request": "attach",
+            "program": "${workspaceFolder}/build_debug_target/hello_world_demo",
+            "processId": "${command:pickRemoteProcess}",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb-multiarch",
+            "miDebuggerServerAddress": "62.3.79.162:2345",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Set architecture",
+                    "text": "set architecture aarch64",
+                    "ignoreFailures": false
+                }
+            ]
+        }
+    ]
+}

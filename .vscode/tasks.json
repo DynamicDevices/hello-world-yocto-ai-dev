@@ -1,0 +1,147 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Native",
+            "type": "shell",
+            "command": "./scripts/build_native.sh",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": ["$gcc"],
+            "detail": "Build Hello World Yocto Development for native platform"
+        },
+        {
+            "label": "Build Cross-Compile",
+            "type": "shell",
+            "command": "./scripts/build_for_target.sh",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": ["$gcc"],
+            "detail": "Cross-compile for ARM64 target boards"
+        },
+        {
+            "label": "Deploy to Target",
+            "type": "shell",
+            "command": "./scripts/deploy_to_target.sh",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "detail": "Deploy binaries to Dynamic Devices target board"
+        },
+        {
+            "label": "Test on Target",
+            "type": "shell",
+            "command": "./scripts/test_on_target.sh",
+            "group": "test",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "detail": "Run comprehensive tests on target board"
+        },
+        {
+            "label": "Build Debug Target",
+            "type": "shell",
+            "command": "./scripts/build_debug_target.sh",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "problemMatcher": ["$gcc"],
+            "detail": "Build debug version for remote debugging"
+        },
+        {
+            "label": "Deploy Debug and Start GDBServer",
+            "type": "shell",
+            "command": "./scripts/start_debug_session.sh",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "isBackground": true,
+            "problemMatcher": [
+                {
+                    "pattern": [
+                        {
+                            "regexp": ".",
+                            "file": 1,
+                            "location": 2,
+                            "message": 3
+                        }
+                    ],
+                    "background": {
+                        "activeOnStart": true,
+                        "beginsPattern": ".*Deploying DEBUG build.*",
+                        "endsPattern": ".*GDB server ready.*"
+                    }
+                }
+            ],
+            "detail": "Deploy debug build and start gdbserver on target"
+        },
+        {
+            "label": "Stop GDBServer",
+            "type": "shell",
+            "command": "./scripts/stop_debug_session.sh",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "detail": "Stop gdbserver on target board"
+        },
+        {
+            "label": "Run Native Tests",
+            "type": "shell",
+            "command": "cd build && ./hello_world_test --all --verbose",
+            "group": "test",
+            "dependsOn": "Build Native",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "detail": "Run test suite on native build"
+        },
+        {
+            "label": "Clean All",
+            "type": "shell",
+            "command": "rm -rf build build_* .vscode/compile_commands_native.json",
+            "group": "build",
+            "presentation": {
+                "echo": true,
+                "reveal": "always",
+                "focus": false,
+                "panel": "shared"
+            },
+            "detail": "Clean all build directories and generated files"
+        }
+    ]
+}

@@ -1,0 +1,64 @@
+{
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+    "C_Cpp.default.intelliSenseMode": "linux-gcc-x64",
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/.vscode/compile_commands_native.json",
+    
+    "cmake.buildDirectory": "${workspaceFolder}/build",
+    "cmake.configureOnOpen": false,
+    "cmake.generator": "Unix Makefiles",
+    
+    "files.associations": {
+        "*.h": "c",
+        "*.c": "c",
+        "CMakeLists.txt": "cmake",
+        "*.cmake": "cmake"
+    },
+    
+    "files.exclude": {
+        "**/build": true,
+        "**/build_*": true,
+        "**/.git": true,
+        "**/.vscode/compile_commands_native.json": true
+    },
+    
+    "search.exclude": {
+        "**/build": true,
+        "**/build_*": true
+    },
+    
+    "editor.formatOnSave": true,
+    "editor.insertSpaces": true,
+    "editor.tabSize": 4,
+    
+    "C_Cpp.formatting": "clangFormat",
+    "C_Cpp.clang_format_style": "{ BasedOnStyle: LLVM, IndentWidth: 4, TabWidth: 4, UseTab: Never, ColumnLimit: 100 }",
+    
+    "terminal.integrated.env.linux": {
+        "TARGET_IP": "62.3.79.162",
+        "TARGET_USER": "fio",
+        "TARGET_PASSWORD": "fio"
+    },
+    
+    "git.ignoreLimitWarning": true,
+    
+    "markdown.preview.breaks": true,
+    "markdown.preview.linkify": true,
+    
+    "workbench.colorCustomizations": {
+        "statusBar.background": "#1e3a8a",
+        "statusBar.foreground": "#ffffff",
+        "statusBarItem.hoverBackground": "#3b82f6"
+    },
+    
+    "workbench.statusBar.visible": true,
+    
+    "problems.decorations.enabled": true,
+    
+    "extensions.recommendations": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools",
+        "ms-vscode.cpptools-extension-pack",
+        "twxs.cmake",
+        "ms-python.python"
+    ]
+}
